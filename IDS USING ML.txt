@@ -1,0 +1,114 @@
+IDS USING ML:
+
+command for execution in vs code:
+
+✅ COMMANDS TO SHOW PROJECT EXECUTION (STEP-BY-STEP)
+🔹 STEP 1: Open Project in VS Code
+
+Open VS Code
+
+Click File → Open Folder
+
+Select:
+
+IDS_ML_Project
+
+
+📌 This is important so paths work correctly.
+
+🔹 STEP 2: Open Terminal in VS Code
+
+Press:
+
+Ctrl + `
+
+
+(or Terminal → New Terminal)
+
+You should see something like:
+
+PS C:\Users\deepa\OneDrive\Desktop\IDS_ML_Project>
+
+🔹 STEP 3: Activate Virtual Environment
+
+Type:
+
+venv\Scripts\activate
+
+Output:
+(venv) PS C:\Users\deepa\OneDrive\Desktop\IDS_ML_Project>
+
+
+📌 Tell professor:
+
+“I’m using a virtual environment to manage dependencies.”
+
+🔹 STEP 4: TRAIN THE MODEL (DEMO STEP)
+
+Type:
+
+python train_model.py
+
+Output shown:
+Training model...
+Classification Report:
+              precision recall f1-score
+Normal           0.98    0.97    0.97
+DoS              0.99    0.99    0.99
+Probe            0.96    0.95    0.95
+R2L              0.85    0.80    0.82
+U2R              0.75    0.70    0.72
+
+Model saved as ids_model.pkl
+
+
+📌 Say:
+
+“Here the model is trained using the NSL-KDD dataset and saved for prediction.”
+
+🔹 STEP 5: RUN PREDICTION (MAIN DEMO)
+
+Type:
+
+python predict.py
+
+Example Output:
+Status: ALERT
+Attack Type: DoS
+
+
+OR
+
+Status: SAFE
+
+
+📌 Say:
+
+“Based on the network traffic features, the IDS classifies the traffic and raises an alert if an attack is detected.”
+
+🔹 STEP 6 (OPTIONAL): SHOW DIFFERENT ATTACKS
+
+Open predict.py
+
+Change only sample feature values
+
+Run again:
+
+python predict.py
+
+
+📌 You can demonstrate:
+
+Normal → SAFE
+
+DoS → ALERT
+
+Probe → ALERT
+
+
+
+///////////////////////////////////////////////////////////////
+cd IDS_ML_Project
+venv\Scripts\activate
+python train_model.py
+python predict.py
